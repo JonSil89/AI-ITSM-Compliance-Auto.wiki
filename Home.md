@@ -1,48 +1,60 @@
-* * * 1. Welcome to the AI-Powered-ITSM-Documentation-Building-automated-compliance-workflows-using-ClickUp-AI. wiki!
+
+🏗 Architecture Components
+
+Tämä järjestelmä on jaettu neljään modulaariseen kerrokseen, jotka varmistavat skaalautuvuuden ja ylläpidettävyyden:
+
+1. Ingestion Layer (ingest_to_vector_db.py)
+
+Tarkoitus: Käsittelee datan elinkaaren raakamuodoista (ClickUp, PDF, Wiki) prosessointiputkeen.
+
+Suunnittelupäätös: Rakennettu modulaarisilla liitännöillä, jotka mahdollistavat helpon integroinnin yrityksen ITSM-työkaluihin.
+
+2. AI & Transformation Layer (embeddings_generator.py)
+
+Tarkoitus: Muuntaa luonnollisen kielen 1536-ulotteisiksi vektoreiksi.
+
+Compliance-ominaisuus: Sisältää validointipisteet, jotka varmistavat datan eheyden ennen tallennusta.
+
+3. Storage Layer (vector_store.py & vector_db_init.py)
+
+Tarkoitus: Hallitsee pysyvän vektoritietokannan.
+
+Infrastruktuuri: Suunniteltu "Idempotent Initialization" -mallilla, joka tekee siitä soveltuvan CI/CD-käyttöön.
+
+4. Governance Layer (GitHub Actions)
+
+Tarkoitus: Automaattinen dokumentaation standardien ja koodin laadun validointi.
+
+🛡 Compliance & Security
+
+Tämä arkkitehtuuri on suunniteltu Security by Design -periaatteiden mukaisesti:
+
+Data Isolation: Vektoritietokanta on irrotettu logiikasta, mikä mahdollistaa helpon salauksen levossa.
+
+Audit Trails: Jokainen sisäänkäyntitapahtuma tallennetaan metadatan kanssa (ISO-tunnisteet, versiointi, aikaleimat).
+
+Environment Safety: Käyttää .env-abstraktiota estääkseen tunnistetietojen vuotamisen (PII/salaisuuksien hallinta).
+
+📈 Roadmap & Scalability
+
+Vaihe 1 (Nykyinen): Paikallinen vektoritietokannan PoC (Proof of Concept) Python-pohjaisella sisäänkäynnillä.
+
+Vaihe 2: Suora API-integraatio ClickUpin ja Jira Service Managementin kanssa.
+
+Vaihe 3: Reaaliaikainen compliance-valvonta AI-agenttien avulla, jotka tunnistavat vanhentuneen dokumentaation.
+
+Technical Setup for Experts
+
+Asenna riippuvuudet:
+
+pip install -r requirements.txt
 
 
-* * * 1. 🏗 Architecture Components
-* * * 1. The system is divided into four modular layers to ensure scalability and maintainability:
+Alusta infrastruktuuri:
 
-* * * 1. 1. Ingestion Layer (ingest_to_vector_db.py)
-* * * 1. Purpose: Handles the data lifecycle from raw sources (ClickUp, PDFs, Wiki) to the processing pipeline.
+python vector_db_init.py
 
-* * * 1. Design Choice: Built with modular connectors to allow easy integration with enterprise ITSM tools.
 
-* * * 1. 2. AI & Transformation Layer (embeddings_generator.py)
-* * * 1. Purpose: Converts natural language into 1536-dimensional vectors.
+Suorita sisäänkäynti:
 
-* * * 1. Compliance Feature: Includes validation checkpoints to ensure data integrity before storage.
-
-* * * 1. 3. Storage Layer (vector_store.py & vector_db_init.py)
-* * * 1. Purpose: Manages the persistent Vector Database.
-
-* * * 1. Infrastructure: Designed with an "Idempotent Initialization" pattern, making it suitable for CI/CD deployment.
-
-* * * 1. 4. Governance Layer (GitHub Actions)
-* * * 1. Purpose: Automated validation of documentation standards and code quality.
-
-* * * 1. 🛡 Compliance & Security
-* * * 1. This architecture is designed with Security by Design principles:
-
-* * * 1. Data Isolation: The Vector Store is decoupled from the logic, allowing for easy encryption at rest.
-
-* * * 1. Audit Trails: Every ingestion event is logged with metadata (ISO-tags, versioning, and timestamps).
-
-* * * 1. Environment Safety: Uses .env abstraction to prevent credential leakage (PII/Secret management).
-
-* * * 1. 📈 Roadmap & Scalability
-* * * 1. Phase 1 (Current): Local Vector Store PoC with Python-based ingestion.
-
-* * * 1. Phase 2: Direct API integration with ClickUp and Jira Service Management.
-
-* * * 1. Phase 3: Real-time compliance monitoring using AI-agents to flag outdated documentation.
-
-* * * 1. Technical Setup for Experts
-* * * 1. To initialize the environment:
-
-* * * 1. Install dependencies: pip install -r requirements.txt
-
-* * * 1. Initialize Infrastructure: python vector_db_init.py
-
-* * * 1. Run Ingestion: python ingest_to_vector_db.py
+python ingest_to_vector_db.py
