@@ -1,54 +1,54 @@
-Overview
+# Wiki: Automated ITSM Governance & Compliance Validation
+
+## Overview
 This repository provides a modular RAG (Retrieval-Augmented Generation) pipeline designed to automate the cross-referencing of ITSM documentation against regulatory standards (e.g., ISO-27001). The goal is to move from manual document reviews to automated, continuous compliance validation.
 
-The Problem: Manual Toil
+## The Problem: Manual Toil
 In high-compliance environments, ensuring that every operational document matches the required standards is a massive time sink. Manual audits are:
 
-Slow: Consuming up to 40+ man-hours per month.
+* **Slow:** Consuming up to 40+ man-hours per month.
+* **Inconsistent:** Prone to human oversight and interpretation errors.
+* **Lagging:** Documentation is often outdated the moment it's finalized.
 
-Inconsistent: Prone to human oversight and interpretation errors.
-
-Lagging: Documentation is often outdated the moment it's finalized.
-
-The Solution: Automated Logic
+## The Solution: Automated Logic
 This system treats documentation as data. By vectorizing the ITSM knowledge base, we can perform semantic validation in seconds rather than hours.
 
-Key Capabilities:
-Dynamic Ingestion: Automated data fetching via ClickUp API (ingest_to_vector_db.py).
+### Key Capabilities
+* **Dynamic Ingestion:** Automated data fetching via ClickUp API (`ingest_to_vector_db.py`).
+* **Semantic Search:** Leveraging FAISS (Vector DB) and custom embeddings for context-aware validation.
+* **Modular Pipeline:** Decoupled architecture (Ingest -> Embed -> Query) allows for independent scaling and easy updates to the underlying LLM or database.
+* **CI/CD Integrated:** Automated testing and environment validation via GitHub Actions.
 
-Semantic Search: Leveraging FAISS (Vector DB) and custom embeddings for context-aware validation.
-
-Modular Pipeline: Decoupled architecture (Ingest -> Embed -> Query) allows for independent scaling and easy updates to the underlying LLM or database.
-
-CI/CD Integrated: Automated testing and environment validation via GitHub Actions.
-
-Technical Stack & Architecture
+## Technical Stack & Architecture
 The system is built with a "Platform Engineering" mindset, ensuring that the infrastructure is auditable and reproducible.
 
-Backend: Python-based modular scripts.
+* **Backend:** Python-based modular scripts.
+* **Vector Store:** FAISS for high-performance similarity search.
+* **Automation:** GitHub Workflows for operational reliability and environment health checks.
+* **Standards:** Designed for ISO-27001 cross-referencing.
 
-Vector Store: FAISS for high-performance similarity search.
+## Engineering Notes
+This is not a standalone chatbot; it is a **governance tool**.
 
-Automation: GitHub Workflows for operational reliability and environment health checks.
+* **Environment Management:** Uses a strict `.env` pattern for secrets and API management.
+* **Decoupling:** Logic is separated so the ingestion layer can be swapped for Jira, Confluence, or SharePoint without rewriting the query engine.
+* **Auditability:** Every step of the pipeline is log-ready and traceable, meeting the requirements of high-compliance organizations.
 
-Standards: Designed for ISO-27001 cross-referencing.
+---
 
-Engineering Notes
-This is not a standalone chatbot; it is a governance tool.
+## 🛠 Quick Start Guide: Deployment & Setup
 
-Environment Management: Uses a strict .env pattern for secrets and API management.
+### 1. Environment Preparation
+The system requires Python 3.9+ and a dedicated virtual environment.
 
-Decoupling: Logic is separated so the ingestion layer can be swapped for Jira, Confluence, or SharePoint without rewriting the query engine.
+```bash
+# Clone the repository
+git clone [https://github.com/JonSil89/AI-Powered-ITSM-Documentation-Building](https://github.com/JonSil89/AI-Powered-ITSM-Documentation-Building)
+cd AI-Powered-ITSM-Documentation-Building
 
-Auditability: Every step of the pipeline is log-ready and traceable, meeting the requirements of high-compliance organizations.
+# Setup virtual environment
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
 
-Why this works for a Senior Profile:
-Direct tone: It uses industry terms (Toil, Manual Audit, Decoupled, Ingestion) appropriately.
-
-Focus on Value: It leads with the problem and follows with the technical solution.
-
-No Marketing Speak: It reads like an internal README written by a lead engineer for other engineers.
-
-
-
-
+# Install dependencies
+pip install -r requirements.txt
