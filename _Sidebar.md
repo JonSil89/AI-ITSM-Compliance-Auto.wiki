@@ -1,0 +1,1 @@
+Rakensin automatisoidun AI-ITSM-compliance-työkalun. Sen ytimessä on orkestraattori, joka validoi prosessit standardien mukaisesti. Varmistin ratkaisun laadun rakentamalla siihen Full Stack CI -putken, joka testaa sekä Django-backendin että automaatiologiikan jokaisen muutoksen yhteydessä. Voit nähdä GitHubistani, että putki on tälläkin hetkellä vihreänä.
