@@ -18,6 +18,11 @@ This system treats documentation as data. By vectorizing the ITSM knowledge base
 * **Modular Pipeline:** Decoupled architecture (Ingest -> Embed -> Query) allows for independent scaling and easy updates to the underlying LLM or database.
 * **CI/CD Integrated:** Automated testing and environment validation via GitHub Actions.
 
+## Quality Assurance & Validation Logic
+I built an automated AI-powered ITSM compliance tool. At its core, there’s an orchestrator that validates operational processes against industry standards. 
+
+To ensure high delivery quality, I implemented a **Full Stack CI pipeline** that automatically tests both the Django backend and the automation logic on every commit. You can see the live 'passing' status directly from my GitHub, which proves the entire pipeline is fully operational.
+
 ## Technical Stack & Architecture
 The system is built with a "Platform Engineering" mindset, ensuring that the infrastructure is auditable and reproducible.
 * **Backend:** Python-based modular scripts.
@@ -31,7 +36,7 @@ This is not a standalone chatbot; it is a **governance tool**.
 * **Decoupling:** Logic is separated so the ingestion layer can be swapped for Jira, Confluence, or SharePoint without rewriting the query engine.
 * **Auditability:** Every step of the pipeline is log-ready and traceable, meeting the requirements of high-compliance organizations.
 
-## Deployment & Setup
+## Quick Start Guide: Deployment & Setup
 
 ### 1. Environment Preparation
 The system requires Python 3.9+ and a dedicated virtual environment.
